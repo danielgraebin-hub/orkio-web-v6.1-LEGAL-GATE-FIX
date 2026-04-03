@@ -119,11 +119,15 @@ app.use(express.static(distDir, { index: false }));
 
 
 app.get("/legal/terms", (_req, res) => {
-  res.sendFile(path.join(distDir, "legal", "terms.html"));
+  res.sendFile(path.join(__dirname, "public", "legal", "terms.html"), (err) => {
+    if (err) res.status(404).send("Terms not found");
+  });
 });
 
 app.get("/legal/privacy", (_req, res) => {
-  res.sendFile(path.join(distDir, "legal", "privacy.html"));
+  res.sendFile(path.join(__dirname, "public", "legal", "privacy.html"), (err) => {
+    if (err) res.status(404).send("Privacy policy not found");
+  });
 });
 
 
